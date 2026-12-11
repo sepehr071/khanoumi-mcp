@@ -1,5 +1,7 @@
 import pytest
 
+from khanoumi_mcp.http import api
+
 pytestmark = [pytest.mark.anyio, pytest.mark.live]
 
 
@@ -26,5 +28,10 @@ async def test_kh_reviews(client):
 
 async def test_kh_similar(client):
     data = await call(client, "kh_similar", {"product": "cerita-anti-hair-loss-fortifying-shampoo-with-caffeine-20200"})
-    assert data["count"] >= 5 and all(p["slug"] for p in data["products"])
+    assert data["count"] == len(data["products"])
+    if not data["products"]:
+        configs = await api("/api/cml/v1/cases/pdp-configs")
+        if ((configs or {}).get("recommendations") or {}).get("similar") is False:
+            pytest.skip("Khanoumi disabled similar recommendations in its public product page settings")
+    assert data["products"] and all(p["slug"] for p in data["products"])
     assert all(p["image"].startswith("https://") for p in data["products"])

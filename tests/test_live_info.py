@@ -12,7 +12,7 @@ async def call(client, name, args):
 async def test_kh_store_info(client):
     data = await call(client, "kh_store_info", {"topic": "delivery"})
     assert data["packaging_cost"] > 0 and len(data["faq"]) >= 5
-    assert any("تومان" in x["answer"] for x in data["faq"])
+    assert any("هزینه ارسال" in x["answer"] for x in data["faq"])
 
 
 async def test_kh_blog_search(client):
