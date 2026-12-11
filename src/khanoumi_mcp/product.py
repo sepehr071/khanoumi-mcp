@@ -113,9 +113,10 @@ async def kh_similar(
     ] = "similar",
     in_stock_only: Annotated[bool, Field(description="Only orderable products.")] = False,
 ) -> dict[str, Any]:
-    """List alternatives to a product (about 20) or the products the shop pairs with it, with prices and stock.
+    """List alternatives to a product or the products the shop pairs with it, with prices and stock.
 
     Use when a product is out of stock or too expensive.
+    Returns an empty list when Khanoumi disables recommendations.
     """
     slug = await _slug(product)
     data = await api(f"/api/ntl/v1/products/slug/{slug}/{kind}")

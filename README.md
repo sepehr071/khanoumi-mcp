@@ -206,7 +206,7 @@ Products are identified by the slug of their page (for example `golden-rose-shee
 
 | Tool | What it does |
 |---|---|
-| `kh_store_info` | Packaging cost, shipping fees and times, returns, payment and guarantee rules from the FAQ (`topic=all` clips answers to 300 characters; `full_text=true` for all) |
+| `kh_store_info` | Packaging cost and FAQ rules for delivery, returns, payment and guarantees (`topic=all` clips answers to 300 characters; `full_text=true` for all) |
 | `kh_blog_search` | Buying guides, routines and ingredient explainers from the Khanoumi magazine |
 </details>
 
@@ -216,7 +216,7 @@ All 12 tools are annotated `readOnlyHint: true` and return compact structured JS
 
 - **Prices are in Toman.** `final_price` is what you pay, `price` is before discount, `discount_pct` is a whole percent. `final_price` is `null` for an out-of-stock item.
 - **Shades can cost different amounts.** A product's `final_price` is its cheapest shade or size; `kh_product` lists each variant with its own price, stock (`in_stock`) and maximum quantity per order.
-- **Order cost**: items + 20,000 packaging + shipping (119,000 Tehran / Alborz courier, 113,000 post to other provinces on 2026-10-06; free for items tagged "ارسال رایگان", shown as `FreeShipping` in a product's `badges`). `kh_store_info` reads the current fees. The exact quote per address needs a login, so it isn't available here.
+- **Order cost**: items plus packaging and shipping. `kh_store_info` reads the current packaging cost and delivery policy. Khanoumi quotes shipping at checkout based on the address and delivery method. Items tagged "ارسال رایگان" carry a `FreeShipping` badge.
 - **Sponsored items are removed** from search and listings, and `total` counts only real matches. Pages follow on from each other without gaps or repeats, which the site's own pager doesn't manage when ads are on the page.
 - **Cheapest really means cheapest.** The site's price sort only orders within relevance tiers, so `kh_search` re-sorts the first 300 matches by payable price itself.
 - **Gold jewelry** has one variant per marketplace seller offer, and the gold base price expires after about an hour, so re-check before buying.

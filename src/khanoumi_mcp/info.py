@@ -51,10 +51,10 @@ async def kh_store_info(
     ] = None,
     full_text: Annotated[bool, Field(description="Do not clip answers when topic is all.")] = False,
 ) -> dict[str, Any]:
-    """Get Khanoumi's order rules from the official FAQ: packaging cost, shipping fees and times, returns,
+    """Get Khanoumi's order rules: packaging cost, delivery, returns,
     payment and refunds, authenticity guarantee, pink-box rules.
 
-    Fees for the true order cost are in the delivery answers. With topic=all and no query, answers are
+    Delivery answers explain how shipping is quoted at checkout. With topic=all and no query, answers are
     cut to 300 characters; pick a topic or query, or set full_text=true.
     """
     config, doc = await asyncio.gather(
